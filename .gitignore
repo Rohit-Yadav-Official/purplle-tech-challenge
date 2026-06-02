@@ -1,0 +1,6 @@
+.venv
+yolov8m.pt
+checkpoints/
+CCTV Footage/
+CCTV Footage
+**/*.mp4

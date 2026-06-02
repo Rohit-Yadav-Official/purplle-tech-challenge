@@ -1,0 +1,55 @@
+store_id: "store_001"
+camera_id: "cam_3"
+video_path: "CCTV Footage/CAM 3.mp4"
+start_time_utc: null
+
+detector:
+  model_path: "yolov8m.pt"
+  conf: 0.35
+  iou: 0.5
+  img_size: 640
+  device: "auto"
+  half: false
+  tracker: "bytetrack.yaml"
+
+line:
+  enabled: true
+  p1: [x1, y1]
+  p2: [x2, y2]
+  outside_sign: -1
+  cooldown_ms: 1500
+
+reid:
+  enabled: false
+  backend: "torchreid"
+  model_path: "checkpoints/ReID.pb"
+  model_name: "osnet_x1_0"
+  weights: "osnet_x1_0_msmt17"
+  device: "auto"
+  input_size: [128, 256]
+  similarity_threshold: 0.65
+  gallery_ttl_sec: 120
+  max_gallery: 500
+  fallback_hist: true
+
+zones_path: "zones.yaml"
+zones:
+  enabled: false
+  dwell_emit_sec: 30
+  items: []
+
+session:
+  assign_on_first_seen: false
+  emit_entry_on_first_seen: false
+
+jsonl_sink:
+  enabled: true
+  output_path: "events.jsonl"
+
+http_sink:
+  enabled: false
+  endpoint_url: "http://localhost:8000/events/ingest"
+  batch_size: 200
+  timeout_sec: 10
+  retry_count: 3
+  retry_backoff_sec: 1.0

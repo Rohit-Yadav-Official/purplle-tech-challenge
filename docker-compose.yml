@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    container_name: store-intel-api
+    ports:
+      - "8000:8000"
+    environment:
+      STORE_INTEL_DB_PATH: /app/data/store_intel.db
+      POS_TRANSACTIONS_CSV: /app/data/pos_transactions.csv
+    volumes:
+      - ./data:/app/data
